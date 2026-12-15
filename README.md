@@ -6,7 +6,6 @@ This project explores machine-learning-based detection of AI-generated or manipu
 
 The project includes a training pipeline for comparing three ensemble-based machine learning algorithms—Random Forest, Gradient Boosting, and XGBoost—and a Streamlit web application. The current web application loads the trained XGBoost model to make predictions on uploaded audio.
 
-> **Implementation note:** The current training and web-app prediction pipelines use statistical and FFT-based spectral features extracted by `src/simple_audio.py`. The repository also contains a Mel-spectrogram feature extraction module in `src/features.py`, but that module is not connected to the current model-training or prediction pipeline. The current implementation does not use a CNN.
 
 ## Objectives
 
@@ -69,7 +68,6 @@ The current training and prediction pipeline extracts a compact feature vector c
 
 These features are calculated in `src/simple_audio.py` using NumPy operations, including an FFT for spectral measurements.
 
-The separate `src/features.py` module contains Mel-spectrogram-related feature extraction and visualization functions. However, it is not used by the current `train.py` and Streamlit prediction flow.
 
 ### 4. Model Training and Evaluation
 
@@ -209,14 +207,3 @@ Open the local URL displayed in the terminal (usually `http://localhost:8501`). 
 - **Streamlit** – interactive web interface.
 - **Librosa and SciPy** – included in the project dependencies and used by the additional audio-processing/feature modules.
 
-## Limitations and Notes
-
-- The current training and prediction pipeline uses the simple statistical and FFT-based features in `src/simple_audio.py`; it does not feed Mel-spectrogram images into a CNN.
-- The Mel-spectrogram implementation in `src/features.py` is a separate module and is not integrated into the current training and app pipeline.
-- The training script evaluates the models on a held-out split of the supplied dataset. Results may vary with dataset size, class balance, recording quality, and the source of the audio.
-- The Streamlit application loads XGBoost specifically. Training the models does not automatically make the app select the best-performing model; it loads the saved XGBoost file.
-- A displayed confidence value is the maximum predicted class probability from the XGBoost classifier. It should not be interpreted as a guarantee that a prediction is correct.
-
-## Purpose
-
-This project was developed for academic and educational purposes to study audio signal features and ensemble-based machine learning techniques for deepfake audio detection. It demonstrates a workflow for training classifiers and presenting audio classification results through a web interface.
